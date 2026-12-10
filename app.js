@@ -5,6 +5,7 @@ if (process.env.NODE_ENV != "production") {
 const express = require("express");
 const app = express();
 const path = require("path");
+const PORT = process.env.PORT || 8080;
 const mongoose = require("mongoose");
 const methodOverride = require("method-override");
 const ejsMata = require("ejs-mate");
@@ -92,8 +93,12 @@ app.use("/listing", ListingRouter);
 app.use("/listing/:id/review", ReviewRouter);
 app.use("/", userRouter);
 
-app.listen(8080, (req, res) => {
-  console.log("app was listen on port : 8080");
+app.get("/", (req, res) => {
+    res.redirect("/listing");
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
 
 app.all("/*splat", (req, res, next) => {
