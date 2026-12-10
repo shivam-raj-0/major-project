@@ -1,0 +1,173 @@
+<% layout('/layouts/boilerplate') -%>
+
+<style>
+  form {
+    width: 700px;
+    margin: 40px auto;
+  }
+
+  h1 {
+    margin-bottom: 25px;
+  }
+
+  label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  .row {
+    display: flex;
+    gap: 20px;
+  }
+
+  .field {
+    flex: 1;
+  }
+
+  .price-box {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  .price-box span {
+    width: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #ccc;
+    background: #f4f4f4;
+  }
+
+  .price-box input {
+    border: none;
+  }
+
+  button {
+    margin-top: 25px;
+    background: #ff5a5f;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #e74c5b;
+  }
+
+  .container a {
+    position: relative;
+    left: 47%;
+    font-size: large;
+  }
+</style>
+
+<div class="container">
+  <form
+    action="/listing/<%= listing_details._id %>?_method=PUT"
+    method="POST"
+    novalidate
+    class="needs-validation"
+    enctype="multipart/form-data"
+  >
+    <h1>Edit your Listing</h1>
+
+    <label class="form-label">Title</label>
+    <input
+      class="form-control"
+      type="text"
+      name="title"
+      value="<%= listing_details.title %>"
+      required
+    />
+    <div class="valid-feedback">&nbsp; Looks good!</div>
+
+    <label class="form-label">Description</label>
+    <textarea class="form-control" name="description" rows="4" required>
+<%= listing_details.description %></textarea>
+    <div class="invalid-feedback">Please enter a short description .</div>
+
+    <label class="form-label">Update Image</label>
+    <input class="form-control" type="file" name="listing[img]" />
+
+    <div class="row">
+      <div class="field">
+        <label class="form-label">Price</label>
+        <div class="price-box">
+          <span>₹</span>
+          <input
+            class="form-control"
+            type="number"
+            name="price"
+            value="<%= listing_details.price %>"
+            required
+          />
+          <div class="invalid-feedback">Please enter correct price .</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="form-label">Country</label>
+        <input
+          class="form-control"
+          type="text"
+          name="country"
+          value="<%= listing_details.country %>"
+          required
+        />
+      </div>
+    </div>
+
+    <label class="form-label">Location</label>
+    <input
+      class="form-control"
+      type="text"
+      name="location"
+      value="<%= listing_details.location %>"
+      required
+    />
+
+    <div class="row" style="gap: 0; padding: 20px 0">
+      <label for="form-label">Enter pin location in map </label>
+      <div class="col">
+        <input
+          type="number"
+          name="latitude"
+          class="form-control"
+          placeholder="Enter latitude"
+          step="any"
+          value="<%= listing_details.pin_location?.latitude %>"
+        />
+      </div>
+      <div class="col">
+        <input
+          type="number"
+          name="longitude"
+          class="form-control"
+          placeholder="Enter longitude"
+          step="any"
+          value="<%= listing_details.pin_location?.longitude %>"
+        />
+      </div>
+    </div>
+
+    <button type="submit">Make changes</button>
+  </form>
+  <a href="/listing/<%= listing_details._id %>">↩ Back to Listing</a>
+</div>

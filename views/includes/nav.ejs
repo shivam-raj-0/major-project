@@ -1,0 +1,73 @@
+<style>
+  .btn-outline-success {
+    border-radius: 30px;
+  }
+  .search_barbox {
+    border: 1.6px solid black;
+    border-radius: 12px;
+    padding: 5px 8px;
+  }
+  .search_bar form{
+    width: auto;
+    margin: 0;
+  }
+</style>
+
+<nav class="navbar custom-nav fixed-top">
+  <div class="container-fluid px-4">
+    <div class="d-flex align-items-center gap-3">
+      <a class="navbar-brand m-0" href="/listing">
+        <img
+          src="https://static.vecteezy.com/system/resources/thumbnails/068/739/094/small/outline-simple-compass-rose-navigation-symbol-line-art-icon-vector.jpg"
+          alt="logo"
+          class="nav-logo"
+        />
+      </a>
+      <a href="http://localhost:8080/listing" class="nav-link-custom"
+        >Explore</a
+      >
+      <a href="http://localhost:8080/listing/new" class="nav-link-custom"
+        >Airbnb Your Home</a
+      >
+    </div>
+
+    <div class="search_bar">
+      <form class="form-inline my-2 my-lg-0" style="display: flex; gap: 1rem">
+        <input
+          class="search_barbox"
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-success my-1 my-sm-0" type="submit">
+          Search
+        </button>
+      </form>
+    </div>
+
+    <button
+      class="navbar-toggler auth-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#authCollapse"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="authCollapse">
+      <div class="auth-buttons d-flex align-items-center gap-2">
+        <% if (!currUser) {%>
+        <a href="/signup" class="btn btn-outline-danger btn-auth">Sign Up</a>
+        <a
+          href="/login?redirect=<%= encodeURIComponent(currUrl) %>"
+          class="btn btn-danger btn-auth"
+          >Log In</a
+        >
+        <%} %>
+        <% if (currUser) {%>
+        <a href="/logout" class="btn btn-light border btn-auth">Log Out</a>
+        <%} %>
+      </div>
+    </div>
+  </div>
+</nav>

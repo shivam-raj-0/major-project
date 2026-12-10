@@ -1,0 +1,168 @@
+body {
+  margin: 0;
+  padding-top: 75px;
+  font-family: "Times New Roman", serif;
+  max-width: 100%;
+}
+
+.custom-nav {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  min-height: 75px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.custom-nav .container-fluid {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.navbar-collapse{
+  flex-grow: 0;
+}
+
+.custom-nav .d-flex {
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav-logo {
+  height: 60px;
+  width: 60px;
+  object-fit: contain;
+}
+
+.nav-link-custom {
+  color: #222222;
+  font-size: 20px;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+.nav-link-custom:hover {
+  color: #fe424d;
+}
+
+.btn-auth {
+  font-size: 15px;
+  padding: 8px 20px;
+  border-radius: 25px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-danger {
+  background-color: #fe424d !important;
+  border-color: #fe424d !important;
+}
+
+.btn-danger:hover {
+  background-color: #e0313c !important;
+}
+
+.btn-outline-danger {
+  color: #fe424d !important;
+  border-color: #fe424d !important;
+}
+
+.btn-outline-danger:hover {
+  background-color: rgb(193, 193, 193, 0.5) !important;
+  color: #242121 !important;
+}
+
+.auth-toggler {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .auth-toggler {
+    display: block;
+  }
+
+  .navbar-collapse.collapse:not(.show) {
+    display: none !important;
+  }
+
+  .navbar-collapse.collapse.show {
+    display: block !important;
+    flex-basis: 100%;
+  }
+
+  .auth-buttons {
+    flex-direction: column;
+    align-items: stretch !important;
+    width: 100%;
+    margin-top: 15px;
+    padding-bottom: 10px;
+  }
+
+  .btn-auth {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-logo {
+    height: 45px;
+    width: 45px;
+  }
+
+  .nav-link-custom {
+    font-size: 14px;
+  }
+
+  .custom-nav .container-fluid {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+@media (min-width: 781px) {
+  .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+  }
+}
+
+.main-body {
+  padding-top: 20px;
+  height: 100%;
+}
+
+.user-res {
+  text-align: center;
+  color: #358e66;
+}
+
+.user-del {
+  text-align: center;
+  color: #000000;
+}
+
+.user-err {
+  text-align: center;
+  color: #000000;
+}
+
+.alert-dismissible .btn-close {
+  margin: 0;
+}
+
+.footer {
+  border-top: 2px solid rgb(193, 193, 193);
+  text-align: center;
+  margin-top: 15px;
+  bottom: 0;
+}
+
+#map {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 350px;
+  border-radius: 12px;
+}

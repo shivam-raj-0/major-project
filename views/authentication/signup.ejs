@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: url("/img/background2.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .signup-container {
+        width: 650px;
+        text-align: center;
+      }
+
+      .signup-container h1 {
+        color: #fff;
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: #d0d0d0;
+        margin-bottom: 25px;
+      }
+
+      .signup-form {
+        padding: 35px;
+
+        background: rgba(255, 255, 255, 0.08);
+
+        backdrop-filter: blur(20px);
+
+        border-radius: 20px;
+
+        border: 1px solid rgba(255, 255, 255, 0.15);
+
+        box-shadow: 0 0 20px rgba(0, 170, 255, 0.3);
+
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .row {
+        display: flex;
+        gap: 15px;
+      }
+
+      .row input {
+        flex: 1;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        outline: none;
+      }
+
+      button {
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+
+        background: linear-gradient(90deg, #00d4ff, #0066ff);
+
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      .login-text {
+        margin-top: 20px;
+        color: white;
+        cursor: pointer;
+      }
+
+      .login-text a {
+        color: #00d4ff;
+        text-decoration: none;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.2);
+        outline: none;
+      }
+
+      .user-res {
+        text-align: center;
+        position: absolute;
+        top: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <% if (err && err.length) {%>
+    <div
+      class="alert alert-danger alert-dismissible fade show user-res col-6"
+      role="alert"
+    >
+      <strong>
+        <%= err %>
+      </strong>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close"
+      ></button>
+    </div>
+    <%} %>
+    <% if (checkPassword && checkPassword.length) {%>
+    <div
+      class="alert alert-danger alert-dismissible fade show user-res col-6"
+      role="alert"
+    >
+      <strong>
+        <%= checkPassword %>
+      </strong>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close"
+      ></button>
+    </div>
+    <%} %>
+
+    <div class="signup-container">
+      <h1>Sign Up</h1>
+
+      <p class="subtitle">Create your account and get started</p>
+
+      <form
+        class="signup-form needs-validation"
+        action="/signup"
+        method="post"
+        novalidate
+      >
+        <input
+          type="text"
+          name="username"
+          placeholder="Username"
+          required
+          class="form-control"
+        />
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Email Address"
+          required
+          class="form-control"
+        />
+
+        <div class="row">
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+            class="form-control"
+          />
+          <input
+            type="password"
+            name="conformPassword"
+            placeholder="Conform Password"
+            required
+            class="form-control"
+          />
+        </div>
+
+        <button type="submit">Create Account</button>
+      </form>
+
+      <p class="login-text">
+        Already have an account?
+        <a>Login</a>
+      </p>
+    </div>
+    <script>
+      let btn = document.querySelector(".login-text");
+
+      btn.addEventListener("click", () => {
+        window.location.href = "http://localhost:8080/login";
+      });
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/js/script.js"></script>
+  </body>
+</html>

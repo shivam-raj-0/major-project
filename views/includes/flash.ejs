@@ -1,0 +1,50 @@
+<% if (msg && msg.length) {%>
+<div
+  class="alert alert-success alert-dismissible fade show user-res col-6 offset-3"
+  role="alert"
+>
+  <strong>
+    <%= msg %>
+  </strong>
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<%} %>
+
+<% if (err && err.length) {%>
+<div
+  class="alert alert-danger alert-dismissible fade show user-err col-6 offset-3"
+  role="alert"
+>
+  <strong>
+    <%= err %>
+  </strong>
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<%} %>
+
+<% if (del && del.length) {%>
+<div
+  class="alert alert-danger alert-dismissible fade show user-del col-6 offset-3"
+  role="alert"
+>
+  <strong>
+    <%= del %>
+  </strong>
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<%} %>

@@ -1,0 +1,538 @@
+<% layout('/layouts/boilerplate') -%>
+<script>
+  const mapToken = "<%= process.env.MAP_TOKEN %>";
+  const listingTitle = "<%= listing_details.title %>"
+</script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Listing Details */
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .inner_cont {
+    width: 100%;
+    max-width: 630px;
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .inner_cont img {
+    border-radius: 15px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .listing-details {
+    overflow-wrap: anywhere;
+  }
+
+  .listing-details p {
+    padding-left: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Edit and Delete Buttons */
+  .btns {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    flex-wrap: wrap;
+  }
+
+  #edit_btn button {
+    color: #fff;
+    background: #e74c5b;
+    height: 35px;
+    width: 100px;
+    font-size: medium;
+    border-radius: 6px;
+    border: none;
+  }
+
+  #delete_btn button {
+    color: #fff;
+    background: #000;
+    height: 35px;
+    width: 90px;
+    font-size: medium;
+    border-radius: 6px;
+    border: none;
+  }
+
+  /* Rating Form */
+  .rating-form {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px 0;
+    padding: 15px;
+  }
+
+  .rating-form form {
+    padding: 10px;
+  }
+
+  .rating-inp {
+    width: 50%;
+    max-width: 100%;
+  }
+
+  /* Rating Timeline */
+  .timeline-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 10px auto;
+    position: relative;
+    user-select: none;
+  }
+
+  .timeline-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    margin: 0;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .timeline-input:focus {
+    outline: none;
+  }
+
+  .timeline-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0;
+    height: 0;
+  }
+
+  .timeline-input::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: none;
+  }
+
+  .timeline-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .star-label {
+    font-size: 40px;
+    color: #e0e0e0;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .star-label.active {
+    color: #ffca28;
+    text-shadow:
+      0 0 12px #ffca28,
+      0 0 25px rgba(255, 202, 40, 0.6);
+    transform: scale(1.1);
+  }
+
+  /* Review Heading - Original Design */
+  .review-head {
+    align-items: center;
+    text-align: center;
+    color: #000000;
+    text-shadow:
+      0 0 12px #72efff,
+      0 0 25px rgba(248, 255, 119, 0.6);
+  }
+
+  /* Review Cards - Original Design */
+  .review-show {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 0.5fr));
+    gap: 0.7rem 0.5rem;
+    padding: 30px;
+    justify-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .review-show .card {
+    width: 18rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .cos-card {
+    padding-left: 10px;
+    height: 200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+  }
+
+  /* Rating - Original Design */
+  .rating {
+    justify-content: start;
+    color: #ffca28;
+    text-shadow:
+      0 0 12px #ffca28,
+      0 0 25px rgba(255, 202, 40, 0.6);
+  }
+
+  .rating-star {
+    color: #ffca28;
+    text-shadow:
+      0 0 12px #ffca28,
+      0 0 25px rgba(255, 202, 40, 0.6);
+  }
+
+  /* Delete Review - Original Design */
+  .review-del-btn {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* No Review - Original Design */
+  .no_review p {
+    position: relative;
+    left: 20%;
+    top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .no_review span {
+    font-size: 24px;
+  }
+
+  /* Map */
+  .map-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  #map {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 400px;
+    border-radius: 12px;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 576px) {
+    .container {
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+
+    .inner_cont {
+      padding: 10px;
+    }
+
+    .btns {
+      padding: 0;
+    }
+
+    .rating-form {
+      padding: 10px;
+    }
+
+    .rating-form form {
+      padding: 5px;
+    }
+
+    .timeline-container {
+      max-width: 100%;
+    }
+
+    .rating-inp {
+      width: 100%;
+    }
+
+    /* Review Mobile */
+    .review-show {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 30px 12px;
+    }
+
+    .review-show .card {
+      width: 18rem;
+      max-width: 100%;
+    }
+
+    .no_review p {
+      left: 0;
+      justify-content: center;
+    }
+
+    .star-label {
+      font-size: 32px;
+      width: 40px;
+    }
+
+    .review-head {
+      font-size: 25px;
+    }
+
+    /* Map Mobile */
+    .map-container {
+      padding: 12px;
+    }
+
+    #map {
+      height: 280px;
+    }
+  }
+</style>
+
+<body>
+  <!-- Listing Details -->
+
+  <div class="container">
+    <div class="inner_cont">
+      <h2><%= listing_details.title %></h2>
+
+      <img src="<%= listing_details.img.url %>" alt="Listing Image" />
+
+      <div class="listing-details">
+        <p style="padding-left: 0">
+          Owner by :
+          <i
+            ><b><%= listing_details.owner.username %></b></i
+          >
+        </p>
+
+        <p><%= listing_details.description %></p>
+
+        <p>
+          <b>&#8377;</b>
+          <%= listing_details.price.toLocaleString("en-in") %>
+          / night
+        </p>
+
+        <p><%= listing_details.location %></p>
+
+        <p><%= listing_details.country %></p>
+      </div>
+
+      <!-- Edit and Delete Buttons -->
+
+      <div class="btns">
+        <% if (currUser && listing_details.owner._id.equals(currUser._id)) { %>
+
+        <form action="/listing/<%= listing_details._id %>/edit" id="edit_btn">
+          <button type="submit">Edit</button>
+        </form>
+
+        <form
+          action="/listing/<%= listing_details._id %>?_method=DELETE"
+          method="post"
+          id="delete_btn"
+        >
+          <button type="submit">Delete</button>
+        </form>
+
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Rating Form -->
+
+  <% if (currUser) { %>
+
+  <div class="rating-form">
+    <h4>Leave Rating</h4>
+
+    <form
+      action="/listing/<%= listing_details._id %>/review"
+      method="post"
+      novalidate
+      class="needs-validation"
+    >
+      <span>Rating</span>
+
+      <div class="timeline-container">
+        <input
+          type="range"
+          min="1"
+          max="5"
+          step="1"
+          value="1"
+          class="timeline-input"
+          id="starSlider"
+          name="review[rating]"
+        />
+
+        <div class="timeline-labels">
+          <span class="star-label">★</span>
+          <span class="star-label">★</span>
+          <span class="star-label">★</span>
+          <span class="star-label">★</span>
+          <span class="star-label">★</span>
+        </div>
+      </div>
+
+      <div>
+        <label for="comment" class="form-label"> Comment </label>
+
+        <textarea
+          name="review[comment]"
+          id="comment"
+          rows="10"
+          cols="30"
+          class="form-control"
+          placeholder="Add Your Comment"
+          required
+        ></textarea>
+
+        <div class="invalid-feedback">Please add some comment for review</div>
+      </div>
+
+      <br />
+
+      <button type="submit" class="btn btn-primary" data-mdb-ripple-init>
+        Submit
+      </button>
+    </form>
+  </div>
+
+  <% } %>
+
+  <!-- Show All Reviews -->
+
+  <h1 class="review-head">Show all review</h1>
+
+  <div class="no_review">
+    <% if (!listing_details.review || listing_details.review.length === 0) { %>
+
+    <p>
+      <span>●</span>
+      They have no reviews yet
+    </p>
+
+    <% } %>
+  </div>
+
+  <div class="review-show">
+    <% let count = 1 %>
+
+    <% for (let review of (listing_details.review || [])) { %>
+
+    <div class="card" style="width: 18rem">
+      <div class="card-body cos-card">
+        <h3 class="card-title">
+          <%= count %>.
+          <%= review.author.username %>
+        </h3>
+
+        <% count++ %>
+
+        <h6 class="card-subtitle mb-2 text-muted">
+          <div class="timeline-labels rating">
+            <% for (let i = 0; i < review.rating; i++) { %>
+
+            <span class="star-label rating-star">★</span>
+
+            <% } %>
+          </div>
+        </h6>
+
+        <p class="card-text" style="padding-left: 20px">
+          <%= review.comment %>
+        </p>
+
+        <!-- Delete Review -->
+
+        <% if (currUser && review.author._id.equals(currUser._id)) { %>
+
+        <form
+          action="/listing/<%= listing_details._id %>/review/<%= review._id %>?_method=DELETE"
+          method="post"
+          class="review-del-btn"
+        >
+          <button type="submit" class="btn btn-dark">Delete</button>
+        </form>
+
+        <% } %>
+      </div>
+    </div>
+
+    <% } %>
+  </div>
+
+  <!-- Map Section -->
+
+  <div class="card-body map-container">
+    <h1>Where you'll be</h1>
+
+    <div
+      id="map"
+      data-latitude="<%= listing_details.pin_location.latitude %>"
+      data-longitude="<%= listing_details.pin_location.longitude %>"
+    ></div>
+  </div>
+
+  <!-- JavaScript -->
+
+  <script>
+    // Rating Slider
+
+    const slider = document.getElementById("starSlider");
+
+    const stars = document.querySelectorAll(".timeline-container .star-label");
+
+    function updateStars() {
+      if (!slider) return;
+
+      const currentValue = parseInt(slider.value);
+
+      stars.forEach((star, index) => {
+        star.classList.toggle("active", index < currentValue);
+      });
+    }
+
+    if (slider) {
+      slider.addEventListener("input", updateStars);
+
+      updateStars();
+    }
+  </script>
+  <script src="/js/map.js"></script>
+</body>
